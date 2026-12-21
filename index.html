@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Tandem · Доска задач</title>
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div><b>▤</b>Tandem</div>
+        <small>Работает офлайн</small>
+      </header>
+      <h1>Доска задач</h1>
+      <p>Переносите карточки между колонками или используйте стрелки на карточках.</p>
+      <div id="error" role="alert"></div>
+      <form id="add" class="bar">
+        <input
+          aria-label="Новая задача"
+          id="title"
+          maxlength="240"
+          required
+          placeholder="Что нужно сделать?"
+        /><button>+ Добавить</button>
+      </form>
+      <div id="lanes"></div>
+      <div class="bar">
+        <button class="light" id="undo">↶ Отменить</button><span id="status"></span
+        ><button class="light" id="save">Скачать JSON ↓</button
+        ><label class="upload">Открыть JSON<input type="file" id="open" accept=".json" /></label>
+      </div>
+
+      <footer>
+        <span>На базе <a href="https://github.com/SortableJS/Sortable">SortableJS/Sortable</a></span
+        ><a href="https://github.com/mirikk007/sortable-board">Исходный код ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/Sortable.js"></script>
+    <script src="helpers.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

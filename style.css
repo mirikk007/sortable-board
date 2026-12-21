@@ -1,0 +1,262 @@
+:root {
+  --accent: #086653;
+  --tint: #e3f6ed;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f6f9;
+  color: #192437;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1150px, 92%);
+  margin: 4vh auto;
+}
+header,
+.bar,
+footer,
+label,
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header,
+footer,
+.bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  font-size: 21px;
+  font-weight: 760;
+  letter-spacing: -0.6px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dbe0e6;
+}
+header b {
+  font-size: 23px;
+  background: var(--accent);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 11px;
+  margin-right: 10px;
+}
+small,
+footer {
+  color: #526074;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+a {
+  color: var(--accent);
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -1.6px;
+  margin: 36px 0 10px;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+p {
+  color: #566176;
+  margin: 10px 0 24px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(285px, 35%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+section {
+  background: white;
+  border: 1px solid #dfe2ea;
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+  box-shadow: 0 4px 20px #1c385305;
+}
+label,
+.upload {
+  font-size: 14px;
+  font-weight: 650;
+  gap: 8px;
+}
+input,
+select,
+textarea,
+button,
+.upload {
+  font: inherit;
+  border: 1px solid #ccd4de;
+  border-radius: 10px;
+  color: inherit;
+  background: white;
+  padding: 12px;
+}
+textarea,
+select,
+input:not([type='checkbox']):not([type='file']) {
+  width: 100%;
+  margin: 9px 0 16px;
+}
+textarea {
+  font:
+    15px/1.7 Consolas,
+    monospace;
+  resize: vertical;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+  margin: 0;
+  width: 17px;
+  height: 17px;
+}
+button,
+.upload {
+  font-weight: 640;
+  font-size: 14px;
+  padding: 12px 17px;
+  border: 0;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+.light,
+.upload,
+.pill {
+  background: var(--tint);
+  color: var(--accent);
+}
+.pill {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+button:hover,
+.upload:hover {
+  filter: brightness(0.94);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.upload {
+  position: relative;
+  overflow: hidden;
+}
+.upload input {
+  cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+}
+:focus-visible,
+.upload:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+#error:not(:empty) {
+  padding: 14px;
+  background: #ffebe7;
+  color: #9d2518;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+footer {
+  margin-top: 28px;
+}
+@media (max-width: 850px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 17px;
+  }
+  header {
+    font-size: 18px;
+  }
+  header small {
+    font-size: 12px;
+  }
+  h1 {
+    margin-top: 25px;
+  }
+}
+
+#lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+section {
+  min-width: 0;
+  padding: 17px;
+  background: #e9efef;
+}
+section:nth-child(2) {
+  background: #e8ecf9;
+}
+section:last-child {
+  background: #ddf2e4;
+}
+.stack {
+  min-height: 170px;
+  padding-bottom: 25px;
+}
+article {
+  padding: 15px;
+  border-radius: 14px;
+  background: white;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  cursor: grab;
+  box-shadow: 0 3px 5px #00000008;
+}
+article div {
+  display: flex;
+  gap: 5px;
+  margin-top: 12px;
+}
+article button {
+  padding: 4px 9px;
+  font-size: 16px;
+}
+article button:last-child {
+  margin-left: auto;
+  color: #b93224;
+}
+#add input {
+  flex: 1;
+  min-width: 145px;
+  margin: 0;
+}
+#status {
+  font-size: 13px;
+}
+.ghost {
+  opacity: 0.4;
+}
+@media (max-width: 800px) {
+  #lanes {
+    grid-template-columns: 1fr;
+  }
+  .stack {
+    min-height: 45px;
+    padding-bottom: 5px;
+  }
+}
